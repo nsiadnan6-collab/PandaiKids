@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PandaiKids - Belajar Sambil Bermain</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #F8F9FA;
+            user-select: none;
+        }
+        .kids-title {
+            font-family: 'Fredoka', sans-serif;
+        }
+        .custom-shadow {
+            box-shadow: 0 8px 0px #E2E8F0;
+        }
+        .btn-yellow { background-color: #FFD93D; color: #2D3748; box-shadow: 0 6px 0px #E6C229; }
+        .btn-yellow:active { transform: translateY(4px); box-shadow: 0 2px 0px #E6C229; }
+        .btn-blue { background-color: #4D96FF; color: white; box-shadow: 0 6px 0px #357ABD; }
+        .btn-blue:active { transform: translateY(4px); box-shadow: 0 2px 0px #357ABD; }
+        .btn-green { background-color: #6BCB77; color: white; box-shadow: 0 6px 0px #4EA859; }
+        .btn-green:active { transform: translateY(4px); box-shadow: 0 2px 0px #4EA859; }
+        .btn-pink { background-color: #FF6B9A; color: white; box-shadow: 0 6px 0px #D94B78; }
+        .btn-pink:active { transform: translateY(4px); box-shadow: 0 2px 0px #D94B78; }
+        
+        /* Hide scrollbar */
+        ::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 transition-colors duration-300" id="appBody">
+
+    <div class="max-w-md mx-auto min-h-screen bg-white shadow-2xl relative flex flex-col justify-between overflow-x-hidden pb-20">
+        
+        <div id="topBar" class="bg-white px-4 py-3 flex justify-between items-center border-b border-slate-100 sticky top-0 z-40 hidden">
+            <div class="flex items-center gap-2">
+                <div class="w-10 h-10 bg-amber-100 rounded-full flex items-center justify-center border-2 border-amber-400">
+                    <span class="text-xl">🐼</span>
+                </div>
+                <div>
+                    <h4 class="font-bold text-xs text-slate-500 uppercase tracking-wider" id="txtRole">Pelajar</h4>
+                    <h3 class="kids-title font-bold text-sm text-slate-800" id="txtProfileName">Adik Adam</h3>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-3">
+                <div class="bg-amber-50 px-2 py-1 rounded-full flex items-center gap-1 border border-amber-200">
+                    <span class="text-amber-500 font-bold text-sm">⭐</span>
+                    <span class="font-bold text-xs" id="topStars">12</span>
+                </div>
+                <div class="bg-blue-50 px-2 py-1 rounded-full flex items-center gap-1 border border-blue-200">
+                    <span class="text-blue-500 font-bold text-sm">🪙</span>
+                    <span class="font-bold text-xs" id="topCoins">150</span>
+                </div>
+                <button onclick="toggleLanguage()" class="bg-slate-100 hover:bg-slate-200 text-xs font-bold px-2 py-1 rounded-md text-slate-600 transition">
+                    🌐 <span id="lblLang">BM</span>
+                </button>
+            </div>
+        </div>
+
+        <main class="flex-grow p-4" id="mainContent">
+            
+            <div id="scr-splash" class="absolute inset-0 bg-gradient-to-br from-amber-300 via-yellow-400 to-orange-400 flex flex-col items-center justify-center text-center z-50 p-6">
+                <div class="animate-bounce mb-4 bg-white p-6 rounded-full shadow-xl border-4 border-white">
+                    <span class="text-8xl">🐼</span>
+                </div>
+                <h1 class="kids-title text-5xl font-black text-white drop-shadow-md tracking-wide">PandaiKids</h1>
+                <p class="text-white font-medium tracking-widest text-xs uppercase mt-2 bg-black/10 px-3 py-1 rounded-full">Kurikulum KSPK Malaysia</p>
+                
+                <div class="mt-12 w-16 h-2 bg-white/30 rounded-full overflow-hidden">
+                    <div class="bg-white h-full w-1/2 animate-infinite animate-duration-1000 progress-bar rounded-full" style="animation: loading 1.5s infinite ease-in-out"></div>
+                </div>
+                <p class="text-white/80 text-xs mt-3 italic" id="splash-status">Menghubungkan ke Firebase...</p>
+            </div>
+
+            <div id="scr-onboarding" class="hidden flex flex-col items-center justify-center min-h-[70vh] text-center p-4">
+                <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 24 24' fill='none' stroke='%234D96FF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z'/><path d='M6 6h10'/><path d='M6 10h10'/></svg>" class="w-40 h-40 mb-6" alt="Belajar">
+                <h2 class="kids-title text-3xl font-bold text-slate-800 mb-2" data-bm="Belajar Sambil Bermain!" data-en="Learn Through Play!">Belajar Sambil Bermain!</h2>
+                <p class="text-slate-500 mb-8 max-w-sm" data-bm="Modul interaktif berasaskan Kurikulum Standard Prasekolah Kebangsaan (KSPK) Malaysia." data-en="Interactive modules based on the Malaysian National Preschool Standard Curriculum (KSPK).">Modul interaktif berasaskan Kurikulum Standard Prasekolah Kebangsaan (KSPK) Malaysia.</p>
+                <button onclick="navigate('login')" class="w-full py-4 rounded-2xl font-bold text-lg btn-yellow">
+                    <span data-bm="Mula Sekarang! 🚀" data-en="Get Started! 🚀">Mula Sekarang! 🚀</span>
+                </button>
+            </div>
+
+            <div id="scr-login" class="hidden flex flex-col justify-center min-h-[75vh] p-4">
+                <div class="text-center mb-6">
+                    <span class="text-6xl">🐼</span>
+                    <h2 class="kids-title text-3xl font-bold text-slate-800 mt-2" data-bm="Log Masuk" data-en="Login">Log Masuk</h2>
+                    <p class="text-slate-400 text-sm">Gunakan akaun PandaiKids anda</p>
+                </div>
+                <div class="bg-white border-2 border-slate-100 rounded-3xl p-6 shadow-sm space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Emel Ibu Bapa / Guru</label>
+                        <input type="email" id="login-email" value="cikgu.huda@pandaikids.my" class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-400 outline-none font-medium">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Kata Laluan</label>
+                        <input type="password" id="login-pass" value="******" class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-400 outline-none font-medium">
+                    </div>
+                    <button onclick="simulateLogin()" class="w-full py-4 rounded-2xl font-bold text-white btn-blue mt-2">
+                        <i class="fa-solid fa-right-to-bracket mr-2"></i> <span data-bm="Masuk Aplikasi" data-en="Sign In">Masuk Aplikasi</span>
+                    </button>
+                </div>
+                <p class="text-center text-sm text-slate-500 mt-6">
+                    <span data-bm="Belum ada akaun?" data-en="Don't have an account?">Belum ada akaun?</span> 
+                    <a href="#" onclick="navigate('register')" class="text-blue-500 font-bold underline">Daftar Sini</a>
+                </p>
+            </div>
+
+            <div id="scr-register" class="hidden flex flex-col justify-center min-h-[75vh] p-4">
+                <div class="text-center mb-6">
+                    <h2 class="kids-title text-3xl font-bold text-slate-800" data-bm="Daftar Akaun" data-en="Register">Daftar Akaun</h2>
+                    <p class="text-slate-400 text-sm">Sertai komuniti pintar PandaiKids</p>
+                </div>
+                <div class="bg-white border-2 border-slate-100 rounded-3xl p-6 shadow-sm space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Nama Penuh</label>
+                        <input type="text" placeholder="Ibu / Ayah / Cikgu" class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 outline-none font-medium">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Emel</label>
+                        <input type="email" class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 outline-none font-medium">
+                    </div>
+                    <button onclick="navigate('login')" class="w-full py-4 rounded-2xl font-bold text-white btn-green mt-2">
+                        <span data-bm="Cipta Akaun" data-en="Create Account">Cipta Akaun</span>
+                    </button>
+                </div>
+                <p class="text-center text-sm text-slate-500 mt-6"><a href="#" onclick="navigate('login')" class="text-blue-500 font-bold underline">Kembali ke Log Masuk</a></p>
+            </div>
+
+            <div id="scr-home" class="hidden space-y-6 animate-fade-in">
+                <div class="bg-gradient-to-r from-amber-100 to-orange-100 rounded-3xl p-4 border border-amber-200 flex items-center gap-4 relative overflow-hidden">
+                    <div class="text-5xl animate-bounce">🐼</div>
+                    <div class="flex-1">
+                        <h3 class="kids-title font-bold text-amber-900 text-lg">
+                            <span data-bm="Hai Kawan-kawan! 🌟" data-en="Hello Friends! 🌟">Hai Kawan-kawan! 🌟</span>
+                        </h3>
+                        <p class="text-xs text-amber-800 font-medium" id="maskotMsg" data-bm="Hari ini kita nak belajar apa bersama Pandai si Panda?" data-en="What shall we learn today with Pandai the Panda?">Hari ini kita nak belajar apa bersama Pandai si Panda?</p>
+                    </div>
+                    <div class="absolute -right-4 -bottom-4 opacity-10 text-8xl font-black">PADAI</div>
+                </div>
+
+                <div class="bg-white border-2 border-slate-100 rounded-2xl p-3 flex justify-between items-center shadow-sm">
+                    <div class="flex items-center gap-2">
+                        <span class="text-2xl">🔥</span>
+                        <div>
+                            <h4 class="text-xs font-bold text-slate-700" data-bm="Streak Belajar 3 Hari!" data-en="3 Days Learning Streak!">Streak Belajar 3 Hari!</h4>
+                            <p class="text-[10px] text-slate-400" data-bm="Kekalkan momentum esok!" data-en="Keep it up tomorrow!">Kekalkan momentum esok!</p>
+                        </div>
+                    </div>
+                    <button onclick="claimDailyReward()" id="btnDaily" class="bg-gradient-to-r from-orange-400 to-amber-400 text-white font-bold text-xs px-3 py-2 rounded-xl animate-pulse shadow-sm">
+                        🎁 Tuntut
+                    </button>
+                </div>
+
+                <div>
+                    <h3 class="kids-title text-xl font-bold text-slate-800 mb-4 flex items-center justify-between">
+                        <span data-bm="Zon Belajar Interaktif" data-en="Interactive Learning Zone">Zon Belajar Interaktif</span>
+                        <span class="text-xs bg-blue-100 text-blue-600 px-2 py-1 rounded-full uppercase">KSPK</span>
+                    </h3>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div onclick="openModule('huruf')" class="bg-rose-50 border-2 border-rose-200 hover:border-rose-400 rounded-3xl p-4 cursor-pointer text-center transform transition active:scale-95 flex flex-col items-center">
+                            <div class="w-16 h-16 bg-rose-200 rounded-2xl flex items-center justify-center text-3xl mb-2 shadow-sm text-rose-600 font-bold kids-title">Abc</div>
+                            <h4 class="font-bold text-sm text-rose-900" data-bm="Huruf & Membaca" data-en="Letters & Reading">Huruf & Membaca</h4>
+                            <p class="text-[10px] text-rose-500 font-medium">Suku Kata & Fonik</p>
+                        </div>
+
+                        <div onclick="openModule('nombor')" class="bg-blue-50 border-2 border-blue-200 hover:border-blue-400 rounded-3xl p-4 cursor-pointer text-center transform transition active:scale-95 flex flex-col items-center">
+                            <div class="w-16 h-16 bg-blue-200 rounded-2xl flex items-center justify-center text-3xl mb-2 shadow-sm text-blue-600 font-bold kids-title">123</div>
+                            <h4 class="font-bold text-sm text-blue-900" data-bm="Matematik Awal" data-en="Early Math">Matematik Awal</h4>
+                            <p class="text-[10px] text-blue-500 font-medium">Mengira, Tambah, Tolak</p>
+                        </div>
+
+                        <div onclick="openModule('warna')" class="bg-amber-50 border-2 border-amber-200 hover:border-amber-400 rounded-3xl p-4 cursor-pointer text-center transform transition active:scale-95 flex flex-col items-center">
+                            <div class="w-16 h-16 bg-amber-200 rounded-2xl flex items-center justify-center text-3xl mb-2 shadow-sm">🎨</div>
+                            <h4 class="font-bold text-sm text-amber-900" data-bm="Warna & Bentuk" data-en="Colors & Shapes">Warna & Bentuk</h4>
+                            <p class="text-[10px] text-amber-500 font-medium">Bulatan, Bintang & Padanan</p>
+                        </div>
+
+                        <div onclick="openModule('haiwan')" class="bg-emerald-50 border-2 border-emerald-200 hover:border-emerald-400 rounded-3xl p-4 cursor-pointer text-center transform transition active:scale-95 flex flex-col items-center">
+                            <div class="w-16 h-16 bg-emerald-200 rounded-2xl flex items-center justify-center text-3xl mb-2 shadow-sm">🦁</div>
+                            <h4 class="font-bold text-sm text-emerald-900" data-bm="Sains & Haiwan" data-en="Science & Animals">Sains & Haiwan</h4>
+                            <p class="text-[10px] text-emerald-500 font-medium">Bunyi Fakta & Buah</p>
+                        </div>
+
+                        <div onclick="openModule('muzik')" class="bg-purple-50 border-2 border-purple-200 hover:border-purple-400 rounded-3xl p-4 cursor-pointer text-center transform transition active:scale-95 flex flex-col items-center">
+                            <div class="w-16 h-16 bg-purple-200 rounded-2xl flex items-center justify-center text-3xl mb-2 shadow-sm">🎵</div>
+                            <h4 class="font-bold text-sm text-purple-900" data-bm="Muzik & Cerita" data-en="Music & Stories">Muzik & Cerita</h4>
+                            <p class="text-[10px] text-purple-500 font-medium">Lagu ABC & Animasi</p>
+                        </div>
+
+                        <div onclick="openModule('kuiz')" class="bg-indigo-50 border-2 border-indigo-200 hover:border-indigo-400 rounded-3xl p-4 cursor-pointer text-center transform transition active:scale-95 flex flex-col items-center">
+                            <div class="w-16 h-16 bg-indigo-200 rounded-2xl flex items-center justify-center text-3xl mb-2 shadow-sm">🏆</div>
+                            <h4 class="font-bold text-sm text-indigo-900" data-bm="Kuiz Berganjar" data-en="Rewarded Quiz">Kuiz Berganjar</h4>
+                            <p class="text-[10px] text-indigo-500 font-medium">Kumpul Bintang & Trofi</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-r from-teal-500 to-emerald-400 text-white rounded-3xl p-4 shadow-md flex items-center gap-3">
+                    <span class="text-4xl">❤️</span>
+                    <div>
+                        <h4 class="font-bold text-sm" data-bm="Nilai Murni Hari Ini" data-en="Today's Virtue">Nilai Murni Hari Ini</h4>
+                        <p class="text-xs opacity-90" data-bm="Hormati Ibu Bapa & Cikgu. Sentiasa ucap 'Terima Kasih'!" data-en="Respect Parents & Teachers. Always say 'Thank You'!">Hormati Ibu Bapa & Cikgu. Sentiasa ucap 'Terima Kasih'!</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="scr-module-window" class="hidden space-y-4">
+                <button onclick="navigate('home')" class="bg-slate-100 font-bold text-xs text-slate-600 px-3 py-2 rounded-xl border border-slate-200">
+                    <i class="fa-solid fa-arrow-left mr-1"></i> <span data-bm="Kembali ke Menu" data-en="Back to Menu">Kembali ke Menu</span>
+                </button>
+                
+                <div id="module-content" class="bg-white border-2 border-slate-100 rounded-3xl p-5 min-h-[50vh] flex flex-col justify-between">
+                    </div>
+            </div>
+
+            <div id="scr-profile" class="hidden space-y-6">
+                <div class="text-center bg-gradient-to-b from-blue-50 to-white p-6 rounded-3xl border border-blue-100">
+                    <div class="w-24 h-24 bg-amber-200 rounded-full mx-auto border-4 border-white shadow-md flex items-center justify-center text-5xl">🐼</div>
+                    <h2 class="kids-title text-2xl font-bold text-slate-800 mt-2">Adik Adam</h2>
+                    <p class="text-xs bg-blue-100 text-blue-600 font-bold px-3 py-1 rounded-full inline-block mt-1">Umur: 5 Tahun</p>
+                    
+                    <div class="grid grid-cols-3 gap-2 mt-6">
+                        <div class="bg-white p-2 rounded-2xl border border-slate-100">
+                            <span class="block text-lg">⭐</span>
+                            <span class="text-[10px] text-slate-400 block font-bold uppercase">Bintang</span>
+                            <span class="font-bold text-sm text-slate-700" id="profStars">12</span>
+                        </div>
+                        <div class="bg-white p-2 rounded-2xl border border-slate-100">
+                            <span class="block text-lg">🪙</span>
+                            <span class="text-[10px] text-slate-400 block font-bold uppercase">Syiling</span>
+                            <span class="font-bold text-sm text-slate-700" id="profCoins">150</span>
+                        </div>
+                        <div class="bg-white p-2 rounded-2xl border border-slate-100">
+                            <span class="block text-lg">👑</span>
+                            <span class="text-[10px] text-slate-400 block font-bold uppercase">Tahap</span>
+                            <span class="font-bold text-sm text-slate-700">Tahap 2</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white border-2 border-slate-100 rounded-3xl p-4">
+                    <h3 class="font-bold text-sm text-slate-800 mb-3 uppercase tracking-wider">🏅 Lencana Saya</h3>
+                    <div class="grid grid-cols-4 gap-2 text-center">
+                        <div class="opacity-100 bg-amber-50 p-2 rounded-xl border border-amber-200">
+                            <span class="text-2xl">🚀</span>
+                            <p class="text-[9px] font-bold mt-1 text-slate-600">Peneroka</p>
+                        </div>
+                        <div class="opacity-100 bg-blue-50 p-2 rounded-xl border border-blue-200">
+                            <span class="text-2xl">✍️</span>
+                            <p class="text-[9px] font-bold mt-1 text-slate-600">Penulis</p>
+                        </div>
+                        <div class="opacity-40 bg-slate-50 p-2 rounded-xl border border-dashed">
+                            <span class="text-2xl">🧮</span>
+                            <p class="text-[9px] font-bold mt-1 text-slate-600">Pakar Math</p>
+                        </div>
+                        <div class="opacity-40 bg-slate-50 p-2 rounded-xl border border-dashed">
+                            <span class="text-2xl">🦁</span>
+                            <p class="text-[9px] font-bold mt-1 text-slate-600">Saintis</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="scr-parent" class="hidden space-y-4">
+                <div class="bg-slate-800 text-white rounded-3xl p-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="font-bold text-md"><i class="fa-solid fa-user-shield mr-1"></i> Panel Kawalan Ibu Bapa</h3>
+                        <span class="bg-red-500 text-[10px] font-bold px-2 py-0.5 rounded-full">PIN Dilindungi</span>
+                    </div>
+                    <p class="text-xs text-slate-300">Pantau perkembangan prestasi akademik anak anda dengan mudah.</p>
+                </div>
+
+                <div class="bg-white border-2 border-slate-100 rounded-3xl p-4 space-y-3 shadow-sm">
+                    <h4 class="font-bold text-sm text-slate-700">📈 Prestasi Tunjang KSPK</h4>
+                    
+                    <div class="space-y-2">
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold mb-1">
+                                <span>Tunjang Komunikasi (Membaca)</span>
+                                <span class="text-emerald-600 font-bold">85%</span>
+                            </div>
+                            <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                                <div class="bg-emerald-500 h-full w-[85%]"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold mb-1">
+                                <span>Matematik Awal (Mengira)</span>
+                                <span class="text-blue-600 font-bold">60%</span>
+                            </div>
+                            <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                                <div class="bg-blue-500 h-full w-[60%]"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold mb-1">
+                                <span>Perkembangan Fizikal & Estetika</span>
+                                <span class="text-amber-600 font-bold">40%</span>
+                            </div>
+                            <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                                <div class="bg-amber-500 h-full w-[40%]"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white border-2 border-slate-100 rounded-3xl p-4 flex justify-between items-center shadow-sm">
+                    <div>
+                        <h4 class="font-bold text-sm text-slate-700">⏱️ Had Masa Skrin Harian</h4>
+                        <p class="text-xs text-slate-400">Hadkan masa penggunaan aplikasi</p>
+                    </div>
+                    <select class="bg-slate-100 border rounded-xl p-2 font-bold text-xs text-slate-700">
+                        <option>30 Minit / Hari</option>
+                        <option selected>45 Minit / Hari</option>
+                        <option>1 Jam / Hari</option>
+                        <option>Tanpa Had</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="scr-teacher" class="hidden space-y-4">
+                <div class="bg-teal-800 text-white rounded-3xl p-4">
+                    <h3 class="font-bold text-md"><i class="fa-solid fa-chalkboard-user mr-1"></i> Panel Pengurusan Guru</h3>
+                    <p class="text-xs text-teal-200">Uruskan rekod kehadiran dan tugasan murid Prasekolah / Tadika.</p>
+                </div>
+
+                <div class="bg-white border-2 border-slate-100 rounded-3xl p-4 shadow-sm space-y-3">
+                    <div class="flex justify-between items-center">
+                        <h4 class="font-bold text-sm text-slate-700">📋 Senarai Murid (Kelas Bestari)</h4>
+                        <span class="text-[11px] bg-teal-100 text-teal-700 px-2 py-0.5 rounded-full font-bold">3 Orang</span>
+                    </div>
+                    
+                    <div class="divide-y divide-slate-100">
+                        <div class="py-2 flex justify-between items-center">
+                            <span class="text-xs font-medium text-slate-700">1. Adam Bin Razak</span>
+                            <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-1 rounded-md">Hadir</span>
+                        </div>
+                        <div class="py-2 flex justify-between items-center">
+                            <span class="text-xs font-medium text-slate-700">2. Nur Sarah Binti Ali</span>
+                            <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-1 rounded-md">Hadir</span>
+                        </div>
+                        <div class="py-2 flex justify-between items-center">
+                            <span class="text-xs font-medium text-slate-700">3. Muhammad Rizqi</span>
+                            <span class="text-xs font-bold text-red-500 bg-red-50 px-2 py-1 rounded-md">Cuti Kuarantin</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white border-2 border-slate-100 rounded-3xl p-4 shadow-sm space-y-2">
+                    <h4 class="font-bold text-sm text-slate-700">🚀 Agihkan Tugasan KSPK</h4>
+                    <input type="text" placeholder="Contoh: Latihan Mengeja Suku Kata 'BA'" class="w-full text-xs p-3 border rounded-xl outline-none">
+                    <button onclick="alert('Tugasan berjaya dihantar ke peranti ibu bapa murid!')" class="w-full py-2 bg-teal-600 text-white rounded-xl font-bold text-xs hover:bg-teal-700 transition">
+                        Hantar Tugasan Ke Semua Murid
+                    </button>
+                </div>
+            </div>
+
+            <div id="scr-premium" class="hidden text-center space-y-4 py-4 animate-fade-in">
+                <span class="text-6xl animate-pulse inline-block">👑</span>
+                <h2 class="kids-title text-3xl font-bold text-amber-500">PandaiKids Premium</h2>
+                <p class="text-slate-500 text-sm max-w-sm mx-auto">Buka semua akses penuh tanpa had modul, video eksklusif, lagu, dan laporan terperinci Kurikulum KSPK.</p>
+                
+                <div class="bg-gradient-to-br from-amber-400 to-orange-400 text-white p-6 rounded-3xl shadow-lg space-y-4 max-w-xs mx-auto">
+                    <h3 class="font-bold text-lg">Akses Penuh Setahun</h3>
+                    <div class="text-3xl font-black">RM 49.00 <span class="text-xs font-normal">/ sekali bayar</span></div>
+                    
+                    <ul class="text-left text-xs space-y-2 pt-2 border-t border-white/20">
+                        <li><i class="fa-solid fa-check mr-2"></i> Semua 20 Modul Pembelajaran</li>
+                        <li><i class="fa-solid fa-check mr-2"></i> Tiada Iklan & Selamat untuk Kanak-kanak</li>
+                        <li><i class="fa-solid fa-check mr-2"></i> Muat Turun Kandungan Luar Talian</li>
+                    </ul>
+
+                    <button onclick="alert('Simulasi Pembelian Berjaya! Selamat datang ke keahlian Premium!')" class="w-full py-3 bg-white text-orange-500 font-bold rounded-2xl shadow-md transform active:scale-95 transition">
+                        Langgan Sekarang
+                    </button>
+                </div>
+            </div>
+
+        </main>
+
+        <nav id="bottomNav" class="bg-white border-t border-slate-100 h-16 fixed bottom-0 w-full max-w-md flex justify-around items-center px-2 z-40 hidden">
+            <button onclick="navigate('home')" class="flex flex-col items-center justify-center text-slate-400 font-bold text-[10px] w-12 nav-btn active-nav-btn text-blue-500" id="nav-home">
+                <i class="fa-solid fa-gamepad text-lg mb-0.5"></i>
+                <span data-bm="Belajar" data-en="Learn">Belajar</span>
+            </button>
+            <button onclick="navigate('profile')" class="flex flex-col items-center justify-center text-slate-400 font-bold text-[10px] w-12 nav-btn" id="nav-profile">
+                <i class="fa-solid fa-face-smile text-lg mb-0.5"></i>
+                <span data-bm="Profil" data-en="Profile">Profil</span>
+            </button>
+            <button onclick="navigate('parent')" class="flex flex-col items-center justify-center text-slate-400 font-bold text-[10px] w-12 nav-btn" id="nav-parent">
+                <i class="fa-solid fa-user-tie text-lg mb-0.5"></i>
+                <span data-bm="Ibu Bapa" data-en="Parents">Ibu Bapa</span>
+            </button>
+            <button onclick="navigate('teacher')" class="flex flex-col items-center justify-center text-slate-400 font-bold text-[10px] w-12 nav-btn" id="nav-teacher">
+                <i class="fa-solid fa-graduation-cap text-lg mb-0.5"></i>
+                <span data-bm="Guru" data-en="Teacher">Guru</span>
+            </button>
+            <button onclick="navigate('premium')" class="flex flex-col items-center justify-center text-slate-400 font-bold text-[10px] w-12 nav-btn" id="nav-premium">
+                <i class="fa-solid fa-crown text-lg mb-0.5"></i>
+                <span data-bm="Premium" data-en="Premium">Premium</span>
+            </button>
+        </nav>
+
+    </div>
+
+    <script>
+        // Simulasi Firebase Config Data Injector
+        const firebaseConfig = {
+            apiKey: "AIzaSyAOR7HMgsRkmPHi182A2cSbUMxaVMObxbs",
+            authDomain: "pandaikids.firebaseapp.com",
+            databaseURL: "https://pandaikids-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "pandaikids",
+            storageBucket: "pandaikids.firebasestorage.app",
+            messagingSenderId: "356896793812",
+            appId: "1:356896793812:web:f0fcdfb16a400311adc741"
+        };
+
+        // State Aplikasi Global
+        let currentLang = 'BM'; 
+        let userCoins = 150;
+        let userStars = 12;
+        let audioCtx = null; // Untuk sintesis kesan bunyi asas HTML5 tanpa fail luaran
+
+        // Bunyi Beep untuk Mesra Kanak-kanak
+        function playSound(freq = 440, type = 'sine', duration = 0.1) {
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                let osc = audioCtx.createOscillator();
+                let gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.value = freq;
+                gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch (e) { console.log("Audio not supported yet."); }
+        }
+
+        // Tatal Alihan Skrin (SPA Navigation)
+        function navigate(screenId) {
+            playSound(523.25, 'triangle', 0.08); // Bunyi klik ceria
+
+            // Sembunyikan semua skrin utama
+            const screens = ['splash', 'onboarding', 'login', 'register', 'home', 'module-window', 'profile', 'parent', 'teacher', 'premium'];
+            screens.forEach(s => {
+                const target = document.getElementById(`scr-${s}`);
+                if(target) target.classList.add('hidden');
+            });
+
+            // Tunjukkan skrin sasaran
+            document.getElementById(`scr-${screenId}`).classList.remove('hidden');
+
+            // Kawalan TopBar & BottomNav visibiliti
+            if (['splash', 'onboarding', 'login', 'register'].includes(screenId)) {
+                document.getElementById('topBar').classList.add('hidden');
+                document.getElementById('bottomNav').classList.add('hidden');
+            } else {
+                document.getElementById('topBar').classList.remove('hidden');
+                document.getElementById('bottomNav').classList.remove('hidden');
+            }
+
+            // Kemas kini gaya butang navigasi aktif
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('text-blue-500'));
+            const activeNav = document.getElementById(`nav-${screenId}`);
+            if(activeNav) activeNav.classList.add('text-blue-500');
+
+            // Tukar peranan paparan teks mengikut navigasi menu panel
+            const roleTxt = document.getElementById('txtRole');
+            if(screenId === 'parent') roleTxt.innerText = "Ibu Bapa";
+            else if(screenId === 'teacher') roleTxt.innerText = "Guru Tadika";
+            else roleTxt.innerText = "Pelajar (4-6 Tahun)";
+        }
+
+        // Simulasi Loading Connect Firebase pada permulaan (Splash Screen)
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                document.getElementById('splash-status').innerText = "Firebase Disambungkan! Ambil data...";
+                setTimeout(() => {
+                    navigate('onboarding');
+                }, 1000);
+            }, 1500);
+        });
+
+        // Log Masuk Simulasi Auth
+        function simulateLogin() {
+            playSound(659.25, 'sine', 0.15);
+            navigate('home');
+        }
+
+        // Tukar Bahasa Antara BM & EN secara Dinamik
+        function toggleLanguage() {
+            currentLang = currentLang === 'BM' ? 'EN' : 'BM';
+            document.getElementById('lblLang').innerText = currentLang;
+
+            const attr = currentLang === 'BM' ? 'data-bm' : 'data-en';
+            document.querySelectorAll(`[${attr}]`).forEach(el => {
+                el.innerText = el.getAttribute(attr);
+            });
+            playSound(587.33, 'sine', 0.1);
+        }
+
+        // Tuntut Ganjaran Harian (Daily Reward System)
+        function claimDailyReward() {
+            userCoins += 50;
+            document.getElementById('topCoins').innerText = userCoins;
+            document.getElementById('profCoins').innerText = userCoins;
+            
+            // Trigger Confetti Letupan Ganjaran Ceria
+            confetti({
+                particleCount: 100,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+
+            playSound(880, 'sine', 0.3);
+            alert("Wah, hebat! Anda dapat 50 Syiling Ganjaran Harian! 🪙");
+            document.getElementById('btnDaily').disabled = true;
+            document.getElementById('btnDaily').innerText = "✅ Selesai";
+            document.getElementById('btnDaily').classList.remove('animate-pulse');
+        }
+
+        // Logik Penjanaan Modul Pembelajaran KSPK Dinamik
+        function openModule(type) {
+            navigate('module-window');
+            const box = document.getElementById('module-content');
+            box.innerHTML = ''; // Clear lama
+
+            if (type === 'huruf') {
+                box.innerHTML = `
+                    <div class="text-center space-y-4">
+                        <span class="text-xs font-bold uppercase bg-rose-100 text-rose-600 px-3 py-1 rounded-full">Tunjang Komunikasi</span>
+                        <h3 class="kids-title text-2xl font-bold text-slate-800">Kenali Suku Kata Asas</h3>
+                        <p class="text-xs text-slate-500">Ketuk kotak di bawah untuk mendengar bunyi sebutan fonik.</p>
+                        
+                        <div class="grid grid-cols-2 gap-4 my-6">
+                            <div onclick="playSound(300,'square',0.3); alert('B + A = BA ! (Bunyi: Baaaa)')" class="bg-rose-100 p-6 rounded-2xl text-center border-2 border-rose-300 cursor-pointer active:bg-rose-200">
+                                <span class="text-3xl font-black text-rose-700 block">ba</span>
+                                <span class="text-xs text-rose-500 mt-1 block">Baju, Batu</span>
+                            </div>
+                            <div onclick="playSound(350,'square',0.3); alert('B + I = BI ! (Bunyi: Biiii)')" class="bg-sky-100 p-6 rounded-2xl text-center border-2 border-sky-300 cursor-pointer active:bg-sky-200">
+                                <span class="text-3xl font-black text-sky-700 block">bi</span>
+                                <span class="text-xs text-sky-500 mt-1 block">Bibir, Biru</span>
+                            </div>
+                        </div>
+
+                        <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs text-left">
+                            <strong>Skrip Animasi Cikgu Panda:</strong> "Kawan-kawan, mari ikut Pandai sebut B-A bunyi nya BA! Pandai!"
+                        </div>
+                    </div>
+                    <button onclick="rewardUser(2)" class="w-full mt-4 py-3 bg-rose-500 text-white font-bold rounded-xl shadow-md">Selesai Belajar & Dapat Bintang! ⭐</button>
+                `;
+            } else if (type === 'nombor') {
+                box.innerHTML = `
+                    <div class="text-center space-y-4">
+                        <span class="text-xs font-bold uppercase bg-blue-100 text-blue-600 px-3 py-1 rounded-full">Sains & Teknologi (Matematik)</span>
+                        <h3 class="kids-title text-2xl font-bold text-slate-800">Mari Mengira Objek</h3>
+                        <p class="text-xs text-slate-500">Berapakah jumlah buah epal di bawah ini?</p>
+                        
+                        <div class="text-4xl my-4 tracking-widest">🍎 🍎 🍎 🍎 🍎</div>
+                        
+                        <div class="grid grid-cols-3 gap-2">
+                            <button onclick="alert('Cuba lagi kawan-kawan!');" class="p-3 bg-slate-100 rounded-xl font-bold text-lg border">3</button>
+                            <button onclick="playSound(600,'sine',0.2); rewardUser(3); alert('Betul! Bijaknya awak!');" class="p-3 bg-emerald-400 text-white rounded-xl font-bold text-lg border">5</button>
+                            <button onclick="alert('Cuba lagi!');" class="p-3 bg-slate-100 rounded-xl font-bold text-lg border">7</button>
+                        </div>
+                    </div>
+                `;
+            } else if (type === 'warna') {
+                box.innerHTML = `
+                    <div class="text-center space-y-4">
+                        <span class="text-xs font-bold uppercase bg-amber-100 text-amber-600 px-3 py-1 rounded-full">Belajar Warna</span>
+                        <h3 class="kids-title text-2xl font-bold text-slate-800">Padankan Warna</h3>
+                        
+                        <div class="flex justify-around my-6">
+                            <div class="w-12 h-12 rounded-full bg-[#FFD93D] border border-black/10"></div>
+                            <div class="w-12 h-12 rounded-full bg-[#4D96FF] border border-black/10"></div>
+                            <div class="w-12 h-12 rounded-full bg-[#6BCB77] border border-black/10"></div>
+                            <div class="w-12 h-12 rounded-full bg-[#FF6B9A] border border-black/10"></div>
+                        </div>
+                        <p class="text-xs text-slate-600 font-medium">Kuning, Biru, Hijau dan Merah Jambu.</p>
+                    </div>
+                    <button onclick="navigate('home')" class="w-full mt-4 py-3 btn-yellow font-bold rounded-xl">Kembali</button>
+                `;
+            } else if (type === 'haiwan') {
+                box.innerHTML = `
+                    <div class="text-center space-y-4">
+                        <span class="text-xs font-bold uppercase bg-emerald-100 text-emerald-600 px-3 py-1 rounded-full">Dunia Sains Awal</span>
+                        <h3 class="kids-title text-2xl font-bold text-slate-800">Kenali Bunyi Haiwan</h3>
+                        
+                        <div class="bg-emerald-50 p-4 border rounded-2xl flex items-center gap-4 justify-center cursor-pointer" onclick="playSound(180,'sawtooth',0.5); alert('Mooo! Lembu ragut rumput di padang tadika.')">
+                            <span class="text-5xl">🐄</span>
+                            <div class="text-left">
+                                <h4 class="font-bold text-sm text-emerald-900">Lembu (Cow)</h4>
+                                <p class="text-[11px] text-emerald-600">Tekan untuk dengar bunyi</p>
+                            </div>
+                        </div>
+                        <div class="bg-amber-50 p-4 border rounded-2xl flex items-center gap-4 justify-center cursor-pointer" onclick="playSound(700,'sine',0.1); alert('Ciap! Ciap! Burung terbang tinggi.')">
+                            <span class="text-5xl">🐦</span>
+                            <div class="text-left">
+                                <h4 class="font-bold text-sm text-amber-900">Burung (Bird)</h4>
+                                <p class="text-[11px] text-amber-600">Tekan untuk dengar bunyi</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (type === 'muzik') {
+                box.innerHTML = `
+                    <div class="text-center space-y-4">
+                        <span class="text-xs font-bold uppercase bg-purple-100 text-purple-600 px-3 py-1 rounded-full">Estetika & Muzik</span>
+                        <h3 class="kids-title text-2xl font-bold text-slate-800">Lagu Kanak-Kanak</h3>
+                        
+                        <div class="bg-slate-900 text-white p-6 rounded-2xl flex flex-col items-center justify-center space-y-2">
+                            <span class="text-4xl animate-spin">💿</span>
+                            <h4 class="font-bold text-xs">Lagu ABC Suku Kata PandaiKids</h4>
+                            <p class="text-[10px] text-slate-400">Audio: Melodi lembut sedang dimainkan...</p>
+                            <button onclick="playSound(440,'sine',1)" class="px-3 py-1 bg-purple-600 rounded-md text-xs font-bold">▶️ Main Muzik</button>
+                        </div>
+                    </div>
+                `;
+            } else if (type === 'kuiz') {
+                box.innerHTML = `
+                    <div class="text-center space-y-4">
+                        <span class="text-xs font-bold uppercase bg-indigo-100 text-indigo-600 px-3 py-1 rounded-full">Kuiz Interaktif KSPK</span>
+                        <h3 class="kids-title text-xl font-bold text-slate-800">Bagaimanakah menjaga kebersihan diri?</h3>
+                        
+                        <div class="space-y-2 text-left pt-2">
+                            <button onclick="playSound(650,'sine',0.2); rewardUser(5); alert('Hebatlah awak! Betul!');" class="w-full p-3 bg-slate-50 hover:bg-indigo-50 border rounded-xl font-medium text-xs text-left">🧼 Basuh tangan dengan sabun</button>
+                            <button onclick="alert('Cuba lagi kawan-kawan!')" class="w-full p-3 bg-slate-50 hover:bg-indigo-50 border rounded-xl font-medium text-xs text-left">💥 Main tanah kotor</button>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        // Tambah Markah/Ganjaran Masa Nyata
+        function rewardUser(starsCount) {
+            userStars += starsCount;
+            document.getElementById('topStars').innerText = userStars;
+            document.getElementById('profStars').innerText = userStars;
+            
+            confetti({
+                particleCount: 50,
+                angle: 60,
+                spread: 55,
+                origin: { x: 0 }
+            });
+            
+            playSound(783.99, 'sine', 0.2);
+            navigate('home');
+        }
+    </script>
+</body>
+</html>
